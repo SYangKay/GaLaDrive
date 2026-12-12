@@ -1,0 +1,13 @@
+benchmark: navtest
+model_config: configs/model.yaml
+data_config: configs/data.yaml
+output_dir: outputs/navtest
+device: cuda
+seed: 1701
+worker: sequential
+navsim_root: third_party/navsim
+navsim_log_path: data/navsim_logs/test
+original_sensor_path: data/sensor_blobs/test
+synthetic_sensor_path: data/synthetic_sensor_blobs
+synthetic_scenes_path: data/synthetic_scene_pickles
+metric_cache_path: data/metric_cache/navtest

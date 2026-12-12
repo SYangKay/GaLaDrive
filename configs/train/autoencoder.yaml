@@ -1,0 +1,43 @@
+stage: autoencoder
+model_config: configs/model.yaml
+data_config: configs/data.yaml
+training:
+  batch_size: 4
+  accumulation_steps: 1
+  lr: 0.0001
+  min_lr_ratio: 0.05
+  warmup_steps: 1000
+  weight_decay: 0.01
+  grad_clip: 100.0
+  ema_decay: 0.0
+  precision: bf16
+  workers: 4
+  seed: 7
+  device: cuda
+  output_dir: outputs/autoencoder
+  save_every: 5000
+  log_every: 20
+  validation_every: 5000
+  validation_batches: 32
+  expected_world_size: 8
+  global_batch: 32
+  encoder_chunk_size: 8
+  epochs: 20
+  last_update_min: true
+loss:
+  position: 1.0
+  scale: 1.0
+  rotation: 1.0
+  opacity: 1.0
+  semantic: 2.0
+  semantic_channel_weights:
+  - 1.0
+  - 2.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0

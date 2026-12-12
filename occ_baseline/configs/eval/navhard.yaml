@@ -1,0 +1,15 @@
+benchmark: navhard
+model_config: occ_baseline/configs/model.yaml
+data_config: occ_baseline/configs/data.yaml
+output_dir: occ_baseline/outputs/navhard
+device: cuda
+seed: 1701
+worker: sequential
+navsim_root: third_party/navsim
+navsim_log_path: data/navsim_logs/test
+original_sensor_path: data/sensor_blobs/test
+synthetic_sensor_path: data/synthetic_sensor_blobs
+synthetic_scenes_path: data/synthetic_scene_pickles
+metric_cache_path: data/metric_cache/navhard
+agent_target: occ_wam.evaluation.navsim_agent.OCCWAMAgent
+experiment_name: occ_wam_navhard

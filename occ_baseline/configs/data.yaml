@@ -1,0 +1,41 @@
+paths:
+  dataset_root: data
+  logs_root: data/navsim_logs/trainval
+  sensor_root: data/sensor_blobs/trainval
+  occupancy_root: data/occupancy_10class
+  raw_occ_roots:
+  - data/nuplanocc/train
+  - data/nuplanocc/val
+  maps_root: data/maps
+  uniscene_root: third_party/UniSceneV2
+  split_json: data/splits.json
+  conditioning_stats: occ_baseline/data/conditioning_stats.json
+  navtrain_filter: null
+indices:
+  train_frames: occ_baseline/data/indices/train_frames.jsonl
+  val_frames: occ_baseline/data/indices/val_frames.jsonl
+  train_windows: occ_baseline/data/indices/train_windows.jsonl
+  val_windows: occ_baseline/data/indices/val_windows.jsonl
+  navtrain: occ_baseline/data/indices/navtrain.jsonl
+  navval: null
+preprocessing:
+  coordinate_frame: ego
+  lidar_to_ego:
+  - [1, 0, 0, 0]
+  - [0, 1, 0, 0]
+  - [0, 0, 1, 0]
+  - [0, 0, 0, 1]
+  undistort: true
+  native_hw:
+  - 864
+  - 1600
+  bottom_crop_fraction: 0.02
+  output_hw:
+  - 320
+  - 608
+expected_navtrain_anchors: 85109
+available_history_frames: 4
+check_images: true
+allow_missing_raw_occ: false
+expected_train_frames: 576025
+expected_val_frames: 27115

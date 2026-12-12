@@ -1,0 +1,31 @@
+stage: joint_finetune
+model_config: configs/model.yaml
+data_config: configs/data.yaml
+training:
+  batch_size: 8
+  accumulation_steps: 3
+  lr: 0.0001
+  min_lr_ratio: 0.01
+  warmup_steps: 1000
+  weight_decay: 0.01
+  grad_clip: 1.0
+  ema_decay: 0.999
+  precision: bf16
+  workers: 4
+  seed: 1701
+  device: cuda
+  output_dir: outputs/joint_finetune
+  save_every: 5000
+  log_every: 20
+  validation_every: 5000
+  validation_batches: 32
+  expected_world_size: 8
+  global_batch: 192
+  encoder_chunk_size: 8
+  epochs: 100
+  last_update_min: true
+expected_world_epochs: 100
+init_checkpoint: outputs/world_pretrain/latest.pt
+loss:
+  lambda_world: 1.0
+  lambda_action: 1.0

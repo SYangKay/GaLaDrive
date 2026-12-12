@@ -1,0 +1,26 @@
+stage: world_pretrain
+model_config: occ_baseline/configs/model.yaml
+data_config: occ_baseline/configs/data.yaml
+training:
+  batch_size: 8
+  accumulation_steps: 1
+  lr: 0.0001
+  min_lr_ratio: 0.01
+  warmup_steps: 1000
+  weight_decay: 0.01
+  grad_clip: 1.0
+  ema_decay: 0.999
+  precision: bf16
+  workers: 4
+  seed: 1701
+  device: cuda
+  output_dir: occ_baseline/outputs/world_pretrain
+  save_every: 50000
+  log_every: 20
+  validation_every: 5000
+  validation_batches: 32
+  expected_world_size: 8
+  global_batch: 64
+  encoder_chunk_size: 2
+  epochs: 100
+  last_update_min: true

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "galadrive-occ"
+version = "0.1.0"
+description = "Occupancy world-action baseline for GaLaDrive"
+requires-python = ">=3.10"
+dependencies = ["galadrive>=0.1.0"]
+
+[tool.setuptools]
+license-files = ["licenses/*.txt", "THIRD_PARTY_NOTICES.md"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "../src"]
+addopts = "--import-mode=importlib"

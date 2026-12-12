@@ -1,0 +1,79 @@
+representation: occupancy
+data_config: occ_baseline/configs/data.yaml
+precision: bf16
+perception:
+  image_hw:
+  - 320
+  - 608
+  num_cams: 8
+  image_feature_channels:
+  - 1024
+  - 2048
+  image_channels: 256
+  context_channels: 64
+  bev_channels: 256
+  head_channels: 256
+  depth_bounds:
+  - 1.0
+  - 45.0
+  - 0.5
+  depth_chunk_size: 4
+  pc_range:
+  - -50.0
+  - -50.0
+  - -3.0
+  - 50.0
+  - 50.0
+  - 5.0
+  grid_shape:
+  - 200
+  - 200
+  - 16
+  num_classes: 11
+  checkpoint_backbone: true
+autoencoder:
+  grid_shape:
+  - 200
+  - 200
+  - 16
+  num_classes: 11
+  empty_label: 10
+  ignore_label: 255
+  embedding_dim: 8
+  base_channels: 64
+  channel_multipliers:
+  - 1
+  - 2
+  - 4
+  - 8
+  num_res_blocks: 2
+  latent_channels: 64
+  attention_resolutions:
+  - 50
+  dropout: 0.0
+  logvar_min: -30.0
+  logvar_max: 20.0
+wam:
+  latent_dim: 64
+  num_latents: 625
+  world_horizon: 8
+  action_horizon: 8
+  action_dim: 3
+  world_hidden_dim: 768
+  action_hidden_dim: 768
+  num_layers: 12
+  num_heads: 12
+  head_dim: 64
+  ego_input_dim: 42
+  ego_context_dim: 256
+  ego_context_tokens: 4
+  driving_command_classes: 5
+  history_frames: 0
+  time_embedding_scale: 1000.0
+  gradient_checkpointing: true
+  dropout: 0.0
+checkpoints:
+  perception: occ_baseline/checkpoints/perception.pt
+  autoencoder: occ_baseline/checkpoints/occupancy_vae.pt
+  world_action: occ_baseline/checkpoints/world_action.pt
+  wam_stats: occ_baseline/checkpoints/wam_stats.pt

@@ -1,0 +1,112 @@
+data_config: configs/data.yaml
+precision: bf16
+perception:
+  image_hw:
+  - 320
+  - 608
+  num_cams: 8
+  num_frames: 1
+  num_queries: 800
+  embed_dim: 256
+  refines:
+  - 2
+  - 4
+  - 8
+  - 18
+  - 36
+  num_classes: 10
+  num_levels: 4
+  num_groups: 4
+  num_points: 4
+  num_heads: 8
+  mixing_out_points: 32
+  ffn_channels: 512
+  dropout: 0.1
+  pc_range:
+  - -50
+  - -50
+  - -3
+  - 50
+  - 50
+  - 5
+  scale_range:
+  - 0.01
+  - 2.4
+  offset_scale: 0.5
+  gs_param_encoder: true
+  checkpoint_decoder: true
+renderer:
+  pc_range: &id001
+  - -50
+  - -50
+  - -3
+  - 50
+  - 50
+  - 5
+  grid_shape: &id002
+  - 200
+  - 200
+  - 16
+  grid_size: 0.5
+  num_classes: 10
+  empty_label: 10
+  tile_size: 4
+  scale_multiplier: 3.0
+perception_loss:
+  pc_range: *id001
+  grid_shape: *id002
+  grid_size: 0.5
+  num_classes: 10
+  empty_label: 10
+  tile_size: 4
+  scale_multiplier: 3.0
+  class_weights:
+  - 0.193306
+  - 1.0
+  - 1.472138
+  - 1.36932
+  - 1.467821
+  - 1.468191
+  - 1.473841
+  - 1.417838
+  - 0.385594
+  - 0.911333
+  class_weight_normalization: none
+  rare_classes: []
+  nll_weight: 10.0
+autoencoder:
+  num_gaussians: 28800
+  num_latents: 512
+  latent_dim: 32
+  hidden_dim: 256
+  encoder_depth: 4
+  decoder_depth: 4
+  num_heads: 8
+  head_dim: 32
+  positional_mode: index
+  dropout: 0.0
+wam:
+  latent_dim: 32
+  num_latents: 512
+  world_horizon: 8
+  action_horizon: 8
+  action_dim: 3
+  world_hidden_dim: 768
+  action_hidden_dim: 768
+  num_layers: 12
+  num_heads: 12
+  head_dim: 64
+  ego_input_dim: 42
+  ego_context_dim: 256
+  ego_context_tokens: 4
+  driving_command_classes: 5
+  history_frames: 0
+  time_embedding_scale: 1000.0
+  gradient_checkpointing: true
+  dropout: 0.0
+checkpoints:
+  perception: checkpoints/perception.pt
+  autoencoder: checkpoints/gaussian_ae.pt
+  world_action: checkpoints/world_action.pt
+  gaussian_stats: checkpoints/gaussian_stats.pt
+  wam_stats: checkpoints/wam_stats.pt

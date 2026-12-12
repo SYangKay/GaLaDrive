@@ -1,0 +1,29 @@
+stage: perception
+model_config: configs/model.yaml
+data_config: configs/data.yaml
+training:
+  batch_size: 8
+  accumulation_steps: 1
+  lr: 0.0005
+  min_lr_ratio: 0.2
+  warmup_steps: 0
+  weight_decay: 0.01
+  grad_clip: 35.0
+  ema_decay: 0.0
+  precision: fp32
+  workers: 4
+  seed: 1701
+  device: cuda
+  output_dir: outputs/perception
+  save_every: 1000
+  log_every: 20
+  validation_every: 1000
+  validation_batches: 32
+  expected_world_size: 8
+  global_batch: 64
+  encoder_chunk_size: 8
+  epochs: 12
+  backbone_lr_mult: 1.0
+  fpn_lr_mult: 1.0
+  offset_lr_mult: 1.0
+opus_checkpoint: checkpoints/opus_r50_fpn.pth

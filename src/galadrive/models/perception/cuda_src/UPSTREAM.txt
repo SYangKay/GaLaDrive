@@ -1,0 +1,11 @@
+Source: https://github.com/Athameral/GUSD
+Commit: 0a5ab9e59208a09fbd986c28a86b84b138c85f21
+Directory: models/gusd/localagg_prob_fast
+
+The CUDA/C++ files retain their original copyright and license notices.
+The upstream repository at this commit does not include the LICENSE.md
+referenced by those notices. No new license is asserted for these sources.
+Local adaptation: build NUM_LOGITS_CHANNELS=10 in a separately named extension
+for NAVSIM's ten occupied semantic classes, instead of nuScenes's 17 classes.
+CUDA device guard and all launches/CUB/async memory operations use the current
+PyTorch CUDA stream. The small count transfer synchronizes that stream.

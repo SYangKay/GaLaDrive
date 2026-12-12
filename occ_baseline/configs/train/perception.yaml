@@ -1,0 +1,34 @@
+stage: perception
+model_config: occ_baseline/configs/model.yaml
+data_config: occ_baseline/configs/data.yaml
+training:
+  batch_size: 8
+  accumulation_steps: 1
+  lr: 0.0001
+  backbone_lr_mult: 1.0
+  fpn_lr_mult: 1.0
+  min_lr_ratio: 0.01
+  warmup_steps: 500
+  weight_decay: 0.01
+  grad_clip: 5.0
+  ema_decay: 0.0
+  precision: fp32
+  workers: 4
+  seed: 1701
+  device: cuda
+  output_dir: occ_baseline/outputs/perception
+  save_every: 1000
+  log_every: 20
+  validation_every: 1000
+  validation_batches: 32
+  expected_world_size: 8
+  global_batch: 64
+  encoder_chunk_size: 2
+  epochs: 2
+  last_update_min: true
+backbone_checkpoint: occ_baseline/checkpoints/resnet50_imagenet.pth
+loss:
+  ce_weight: 1.0
+  lovasz_weight: 1.0
+  ignore_label: 255
+  use_camera_mask: true
